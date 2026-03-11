@@ -25,11 +25,15 @@ The client is built using modern Kotlin tools including Retrofit for HTTP commun
 ### Step 1: Add JitPack repository
 
 ```kotlin
-repositories { 
-    maven("https://jitpack.io")
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
 }
-
 ```
+> Add it in your settings.gradle.kts at the end of repositories:
 
 ### Step 2: Add dependency
 
