@@ -6,10 +6,10 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface NewsApi {
-    @GET("/everything")
+    @GET("everything")
     suspend fun getEverything(@Query("q") query: String? = null): NewsApiResponseDto
 
-    @GET("/top-headlines")
+    @GET("top-headlines")
     suspend fun getTopHeadlines(
         @Query("country") country: String? = null,
         @Query("category") category: String? = null,
@@ -17,7 +17,7 @@ interface NewsApi {
         @Query("q") query: String? = null,
     ): NewsApiResponseDto
 
-    @GET("/top-headlines/sources")
+    @GET("top-headlines/sources")
     suspend fun getSources(
         @Query("category") category: String? = null,
         @Query("language") language: String? = null,

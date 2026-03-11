@@ -1,5 +1,8 @@
 package dev.prateekthakur.newsapiclient.data.dto
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class NewsArticleDto(
     val source: ArticleSourceDto?,
     val author: String?,

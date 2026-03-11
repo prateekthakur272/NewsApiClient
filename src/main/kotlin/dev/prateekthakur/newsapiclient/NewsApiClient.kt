@@ -25,7 +25,7 @@ class NewsApiClient(apiKey: String) : NewsApiBaseClient {
         val retrofit = Retrofit.Builder()
             .client(client)
             .addConverterFactory(json.asConverterFactory(contentType))
-            .baseUrl("https://newsapi.org/v2")
+            .baseUrl("https://newsapi.org/v2/")
             .build()
 
         api = retrofit.create(NewsApi::class.java)
