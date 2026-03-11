@@ -4,6 +4,7 @@ import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFact
 import dev.prateekthakur.newsapiclient.base.NewsApiBaseClient
 import dev.prateekthakur.newsapiclient.data.remote.api.NewsApi
 import dev.prateekthakur.newsapiclient.data.remote.interceptor.AuthInterceptor
+import dev.prateekthakur.newsapiclient.exception.NewsApiClientException
 import dev.prateekthakur.newsapiclient.mapper.toDomain
 import dev.prateekthakur.newsapiclient.model.NewsArticle
 import dev.prateekthakur.newsapiclient.model.Source
@@ -11,6 +12,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
+import kotlin.coroutines.cancellation.CancellationException
 
 
 class NewsApiClient(apiKey: String) : NewsApiBaseClient {
@@ -32,7 +34,13 @@ class NewsApiClient(apiKey: String) : NewsApiBaseClient {
     }
 
     override suspend fun getEverything(query: String?): List<NewsArticle> {
-        return api.getEverything(query).articles.map { it.toDomain() }
+        try {
+            return api.getEverything(query).articles.map { it.toDomain() }
+        }catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw NewsApiClientException(e.message, e)
+        }
     }
 
     override suspend fun getTopHeadlines(
@@ -41,7 +49,13 @@ class NewsApiClient(apiKey: String) : NewsApiBaseClient {
         sources: String?,
         query: String?
     ): List<NewsArticle> {
-        return api.getTopHeadlines(country, category, sources, query).articles.map { it.toDomain() }
+        try {
+            return api.getTopHeadlines(country, category, sources, query).articles.map { it.toDomain() }
+        }catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw NewsApiClientException(e.message, e)
+        }
     }
 
     override suspend fun getSources(
@@ -49,6 +63,12 @@ class NewsApiClient(apiKey: String) : NewsApiBaseClient {
         language: String?,
         country: String?
     ): List<Source> {
-        return api.getSources(category, language, country).sources.map { it.toDomain() }
+        try {
+            return api.getSources(category, language, country).sources.map { it.toDomain() }
+        }catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw NewsApiClientException(e.message, e)
+        }
     }
 }
